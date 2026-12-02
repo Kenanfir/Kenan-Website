@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
       { source: '/w10/', destination: '/w10/index.html' },
       { source: '/w11', destination: '/w11/index.html' },
       { source: '/w11/', destination: '/w11/index.html' },
+      { source: '/w12', destination: '/w12/index.html' },
+      { source: '/w12/', destination: '/w12/index.html' },
       { source: '/w8', destination: '/w8/index.html' },
       { source: '/w8/', destination: '/w8/index.html' },
     ];
