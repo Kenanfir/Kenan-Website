@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: '/w13/optimization', destination: 'https://docs.google.com/forms/d/e/1FAIpQLSfczFtTm5oOGDbIZUx8coHL4dKhi0lvOm0jdPL3hB8eAetl4A/viewform', permanent: false },
       { source: '/w13/form', destination: 'https://docs.google.com/forms/d/e/1FAIpQLSeXPYdw2rTESUakH3Im4QcPLSzeawIgvndAF5bewpVkugbI7w/viewform', permanent: false },
       { source: '/w8/form1', destination: 'https://forms.gle/6eg8gjEQRn3q3SeJ8', permanent: false },
       { source: '/w8/form2', destination: 'https://forms.gle/LikszbeFHs2UTsu36', permanent: false },
