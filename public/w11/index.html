@@ -70,9 +70,7 @@ Explain in plain words how that idea works, then show how a small version could 
 <p class="how">None of these has been built in a full game by me. They are design ideas to try. Check any claim your AI makes about a real game against the sources above.</p></section>
 
 <section class="card" id="afl"><h2><span class="n">3</span>Where this fits in AFL-3</h2>
-<p class="how">Nothing from this week is marked separately. AI and pathfinding are for your game if it needs them. If it does, these are the habits that keep it clean:</p>
-<ul><li>An enemy or agent with <b>perception</b>: something it senses, not just a timer.</li><li>A <b>state machine</b> with at least four states, and a diagram that shows what each move needs.</li><li>An <b>optimization</b> you can name, for example cheapest check first. Optimization is the part that is marked, and the numbers go in docs/optimization.md.</li></ul>
-<p class="how">Repository on eLearn by the start of the Week 13 session. AI-written code goes in CREDITS.md, and you must be able to explain it. If you use a state machine, put the diagram in docs/ai-design.md.</p></section>
+<p class="how">Nothing from this week is marked separately. AI and pathfinding are for your game if it needs them. If it does, these are the habits that keep it clean:</p><ul><li>An enemy or agent with <b>perception</b>: something it senses, not just a timer.</li><li>A <b>state machine</b> with at least four states, and a diagram that shows what each move needs.</li><li>An <b>optimization</b> you can name, for example cheapest check first. Optimization is half of AFL-3, and it is submitted in Week 14.</li></ul><p class="how">AI-written code goes in CREDITS.md. AI help is fine.</p></section>
 
 <section class="card" id="checks"><h2><span class="n">4</span>The three checks, cheapest first</h2>
 <p class="how">Run range, then angle, then the ray, and stop at the first one that fails. Forty guards, nine in range, three in the cone: three raycasts instead of forty. The numbers in the picture are an example, not a measurement.</p>
@@ -159,7 +157,7 @@ Is the cheapest check run first? Which events run every frame that could run les
 <p class="how">Tower defense and Plinko have no player to chase. The thing that perceives is the tower or the boss, and the state machine goes on it.</p></section>
 
 <section class="card" id="roblox"><h2><span class="n">11</span>Building in Roblox?</h2>
-<p class="how">The ideas carry over. The tools do not, because Roblox uses Luau. Put <b>Roblox Studio, Luau</b> in every prompt. These are the nearest equivalents. They have not been tried in Studio for this class, so if your AI disagrees, ask it which API the call belongs to. How Luau work counts toward the AFL-3 floor is being checked with Pak Andreas this week.</p>
+<p class="how">The ideas carry over. The tools do not, because Roblox uses Luau. Put <b>Roblox Studio, Luau</b> in every prompt. These are the nearest equivalents. They have not been tried in Studio for this class, so if your AI disagrees, ask it which API the call belongs to.</p>
 <div class="tw"><table><tr><th>GDevelop</th><th>Roblox</th><th>Note</th></tr><tr><td>Range check</td><td>(target.Position - guard.Position).Magnitude</td><td>Compare it with the range number</td></tr><tr><td>Angle check</td><td>Dot product of the guard's LookVector and the direction to the target</td><td>Compare with the cosine of half the angle</td></tr><tr><td>Line of sight</td><td>workspace:Raycast with RaycastParams</td><td>Exclude the guard's own parts in the params</td></tr><tr><td>Hearing</td><td>(a.Position - b.Position).Magnitude, no raycast</td><td>The same range check, with no line of sight</td></tr><tr><td>State machine</td><td>A state string and a table of allowed moves</td><td>Same as last week</td></tr></table></div>
 <p class="how">Stuck in the clinic? Copy the Output message into your AI first. Kenan cannot debug Luau.</p></section>
 
