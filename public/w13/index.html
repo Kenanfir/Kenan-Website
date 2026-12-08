@@ -43,14 +43,21 @@ details{margin:10px 0}summary{cursor:pointer;color:var(--c)}
 </style></head><body>
 <header class="wrap"><div class="kicker">IMT01306618 | Week 13</div><h1>AFL-3 Demo Day</h1>
 <p class="lede">How to optimize your game and prove it with numbers, the table to hand in, and what to bring. Open it on your laptop, next to GDevelop.</p></header>
-<nav class="top" aria-label="Sections"><div class="wrap"><a href="#today">Today</a><a href="#how">How to</a><a href="#table">Table</a><a href="#cheap">Cheap wins</a><a href="#demo">Your demo</a><a href="#marked">Marked</a><a href="#next">After today</a></div></nav>
+<nav class="top" aria-label="Sections"><div class="wrap"><a href="#today">Today</a><a href="#how">Measure</a><a href="#table">Table</a><a href="#cheap">Cheap wins</a><a href="#demo">Your demo</a><a href="#marked">Marked</a><a href="#submit">Submit</a><a href="#next">After today</a></div></nav>
 <main class="wrap">
 
 <section class="card" id="today"><h2><span class="n">1</span>Today in one minute</h2>
-<ul><li>AFL-3 demo day. 35% of your grade, the largest single assessment.</li><li>Optimization is a number, not a feeling: your game got faster in milliseconds, and you know which change did it.</li><li>25 minutes of how to do it and what I will open, then a 40-minute optimization clinic, then four demos of 15 minutes each.</li><li>Everyone else watches with a job: write down one thing you would steal and one question.</li></ul></section>
+<ul><li>AFL-3 demo day. 35% of your grade, the largest single assessment.</li><li>Optimization is a number, not a feeling: your game got faster in milliseconds, and you know which change did it.</li><li>30 minutes on how to measure and record, then 15 minutes to record your own before, then four demos of 15 minutes each, then the form.</li><li>Everyone else watches with a job: write down one thing you would steal and one question.</li></ul></section>
 
-<section class="card" id="how"><h2><span class="n">2</span>How to optimize your own game</h2>
-<ol><li><b>Pick the worst moment.</b> The scene or situation where your game is slowest. If you cannot find one, add more of whatever you spawn most.</li><li><b>Record the before.</b> Run a preview with the debugger open and write the frame time in milliseconds, not FPS. 16.6 ms is 60 fps.</li><li><b>Find the biggest cost.</b> The profiler shows time per event group, so start at the top. Do not guess.</li><li><b>Change one thing, then measure.</b> Write the new number. Two changes at once and you cannot say which one worked.</li><li><b>Repeat until you have three changes,</b> each with its own before and after. A change that did nothing still gets a line.</li><li><b>Write the table</b> in docs/optimization.md.</li></ol><p class="how">Not sure where the time goes? Count your objects first. Many games are slow because of how many things exist, not because of what any one does. I have not memorised the profiler&#x27;s exact button names, so Kenan will point at it once in class. Want to practise first? The <a href="/w12/W12-Slow-Scene.zip" download>Week 12 slow scene</a> is still there.</p></section>
+<section class="card" id="how"><h2><span class="n">2</span>Measure it, record it</h2>
+<h3>Measure: pick one tool and stay with it</h3>
+<div class="tw"><table><tr><th>Where</th><th>How</th><th>You read</th></tr><tr><td>In GDevelop</td><td>Preview, then open the debugger and its Profiler. Add a Text object showing 1 / TimeDelta() to see fps in the game</td><td>Time per event group, frame time</td></tr><tr><td>In the browser</td><td>Open the web export in Chrome, press F12, Performance tab, Record, play ten seconds, Stop</td><td>Every frame as a bar, in ms</td></tr><tr><td>On your machine or phone</td><td>Windows: Win+G opens Game Bar with a Performance panel. Mac and phone: run the web export and use the browser</td><td>Fps while you play</td></tr></table></div>
+<p class="how">Use the same tool and the same route for the before and the after. I have not tested every menu on every machine, so check yours works before today.</p>
+<h3>Record: a clip as evidence</h3>
+<ol><li><b>Before.</b> Thirty seconds of your worst moment with the number visible on screen. Mac: Cmd+Shift+5. Windows: Win+Alt+R. Phone: the built-in screen recorder.</li><li><b>Change one thing,</b> then play the same route and record the same thirty seconds.</li><li><b>Keep clips out of the repo.</b> Upload to Drive or YouTube unlisted and put the links in docs/optimization.md.</li><li><b>Show both clips in your demo,</b> side by side if you can.</li></ol>
+<h3>The reminder: how to optimize</h3>
+<ol><li><b>Find the worst moment.</b> Add more of whatever you spawn most until it is slow.</li><li><b>Change one thing, then measure.</b> Two changes at once and you cannot say which worked.</li><li><b>Repeat to three changes,</b> each with its own before and after. A change that did nothing still gets a line.</li><li><b>Start at the biggest cost.</b> Frame time in milliseconds: 16.6 ms is 60 fps. Count your objects first if you cannot tell where the time goes.</li></ol>
+<p class="how">Want to practise first? The <a href="/w12/W12-Slow-Scene.zip" download>Week 12 slow scene</a> is still there.</p></section>
 
 <section class="card" id="table"><h2><span class="n">3</span>What goes in docs/optimization.md</h2>
 <p class="how">One row per change, and a number in every cell. The example is from the AFL-3 brief. It is not from any team&#x27;s game, so do not copy the numbers.</p><div class="tw"><table><tr><th>Change</th><th>Before</th><th>After</th><th>Gain</th><th>Why it helped</th></tr><tr><td>Reuse bullets instead of create and delete</td><td>31 ms</td><td>22 ms</td><td>9 ms</td><td>No spawning spike every shot</td></tr><tr><td>Stagger AI re-pathing</td><td>22 ms</td><td>15 ms</td><td>7 ms</td><td>Enemies stop recomputing on the same frame</td></tr><tr><td>Sleep off-screen enemies</td><td>15 ms</td><td>12 ms</td><td>3 ms</td><td>No logic for enemies nobody sees</td></tr><tr><td>Total</td><td>31 ms</td><td>12 ms</td><td>19 ms</td><td>Under 16.6 ms, so 60 fps</td></tr></table></div><h3>Template to copy</h3><div class="pw"><button class="cp" data-t="tpl" type="button">Copy</button><pre id="tpl"># Optimization
@@ -63,7 +70,10 @@ Machine: [your laptop]
 | [change 1] | | | | |
 | [change 2] | | | | |
 | [change 3] | | | | |
-| Total | | | | |</pre></div><h3>Prompt: write up my numbers</h3><div class="pw"><button class="cp" data-t="p1" type="button">Copy</button><pre id="p1">Here are my profiler measurements, before and after each change, in milliseconds per frame:
+| Total | | | | |
+
+Before clip: [link]
+After clip: [link]</pre></div><h3>Prompt: write up my numbers</h3><div class="pw"><button class="cp" data-t="p1" type="button">Copy</button><pre id="p1">Here are my profiler measurements, before and after each change, in milliseconds per frame:
 [paste your table]
 Format them as a Markdown table for docs/optimization.md with the columns Change, Before, After, Gain. Add one sentence per change on why it helped. Do not invent any numbers. If a change showed no real gain, say so plainly.</pre></div></section>
 
@@ -76,7 +86,11 @@ Format them as a Markdown table for docs/optimization.md with the columns Change
 <section class="card" id="marked"><h2><span class="n">6</span>What is marked</h2>
 <div class="tw"><table><tr><th>Criterion</th><th>Weight</th><th>What an A looks like</th></tr><tr><td>Game script</td><td>60%</td><td>Plays start to finish and runs very well: 3 JavaScript code events in named groups, an authored extension, data in structure variables, a clean console</td></tr><tr><td>Optimization</td><td>40%</td><td>A before and after in milliseconds, 3 changes, each with its own number. &quot;We optimized&quot; scores nothing</td></tr></table></div><p class="how">Code quality is worth more than the rest. Whatever is not in the repo or on screen is not marked. AI and pathfinding are for your game if it needs them, and are not marked separately. Kenan checks structure, extensions, data, JavaScript, console errors and the git log across five weeks.</p></section>
 
-<section class="card" id="next"><h2><span class="n">7</span>After today</h2>
+<section class="card" id="submit"><h2><span class="n">7</span>Submit, and the form</h2>
+<ul><li><b>Repository link on eLearn before the session starts:</b> game/, builds/afl3/, docs/TECHNICAL.md, docs/optimization.md, docs/GDD-v3.pdf. docs/ai-design.md only if your game has AI.</li><li><b>The AFL-3 form, after the demos, on your phone, three minutes.</b> It replaces the Peer Contribution Form.</li></ul>
+<div class="tw"><table><tr><th>The form asks</th><th>How</th></tr><tr><td>Your name and team</td><td>Two short answers</td></tr><tr><td>Split 100 points across your team, yourself included</td><td>One short answer, for example &quot;Ana 30, Budi 25, me 25, Citra 20&quot;. Equal is fine</td></tr><tr><td>What you built</td><td>One sentence that names a system</td></tr><tr><td>For each of the other three games</td><td>A rating from 1 to 5 for how well it plays, a rating from 1 to 5 for how clearly it was shown, and one thing to steal or fix</td></tr></table></div>
+<p class="how">Nobody sees who wrote what. Ratings and comments go back to the team as feedback and are not marked. The point split only matters if it agrees with Git and the demo.</p></section>
+<section class="card" id="next"><h2><span class="n">8</span>After today</h2>
 <ul><li><b>Feature freeze starts now.</b> Polish, balance and bug fixes only. No new mechanics.</li><li>Week 14: playtest with real strangers, then balance. Recruit five playtesters from outside the class and message them today.</li><li>Week 15: export, publish to itch.io, write the documentation pack. Week 16: the ALP final showcase and post-mortem.</li><li>Fix what was surfaced today, or log it with a decision to ship as it is. Start docs/POSTMORTEM.md while you still remember.</li></ul></section>
 <p class="foot">Games Development, Odd Semester 2026/2027</p>
 </main>
