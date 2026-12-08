@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>AFL-3 Demo Day | Week 13</title>
+<meta name="description" content="Week 12 companion: how real games budget pathfinding, a slow scene to profile, exact names, and prompts to copy.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--card:#0a0a0a;--g:#A3FF12;--p:#8A2BE2;--c:#00E0FF;--tx:#fff;--mut:#a8a8a8;--line:#3a3a3a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:'Space Mono',ui-monospace,Menlo,monospace;font-size:15px;line-height:1.55}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header{padding:26px 0 8px}
+.kicker{color:var(--c);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+h3{font-size:.95rem;color:var(--c);margin:16px 0 6px}
+h1{font-size:clamp(1.6rem,6vw,2.5rem);color:var(--g);text-transform:uppercase;letter-spacing:.08em;text-shadow:0 0 20px rgba(163,255,18,.45)}
+.lede{color:var(--mut);margin-top:10px;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:20px 0}
+.card h2{font-size:1.1rem;margin:0 0 6px;display:flex;gap:10px;align-items:center}
+.n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--p);align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex:none}
+.how{color:var(--mut);margin-bottom:12px}
+a{color:var(--c)}
+a.btn{font:inherit;padding:10px 16px;color:var(--g);border:2px solid var(--g);text-transform:uppercase;text-decoration:none;display:inline-block}
+a.btn:hover{background:var(--g);color:#000}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.88rem}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{color:var(--c);font-weight:700}
+.tw{overflow-x:auto}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.qrbox{background:#fff;padding:6px;border-radius:6px;width:176px;flex:none}
+.qr{width:100%;height:auto;display:block}
+.dl{display:block;margin-top:8px;font-size:.78rem}
+ol{padding-left:22px} li{margin:4px 0}
+pre{background:#050505;border:1px solid var(--line);border-radius:8px;padding:12px;white-space:pre-wrap;font:inherit;font-size:.8rem;color:#ddd}
+nav.top{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:16px;padding:10px 16px;overflow-x:auto;white-space:nowrap;font-size:.85rem}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+.foot{color:#a0a0a0;font-size:.76rem;padding:12px 0 40px}
+
+h3{font-size:.95rem;color:var(--c);margin:16px 0 6px}
+.pw{position:relative;margin:8px 0}.cp{position:absolute;top:8px;right:8px;font:inherit;font-size:.72rem;color:var(--g);background:#000;border:1px solid var(--g);padding:3px 9px;cursor:pointer}.cp:hover{background:var(--g);color:#000}
+pre{padding-right:70px;font-size:.78rem}
+details{margin:10px 0}summary{cursor:pointer;color:var(--c)}
+</style></head><body>
+<header class="wrap"><div class="kicker">IMT01306618 | Week 13</div><h1>AFL-3 Demo Day</h1>
+<p class="lede">How to optimize your game and prove it with numbers, the table to hand in, and what to bring. Open it on your laptop, next to GDevelop.</p></header>
+<nav class="top" aria-label="Sections"><div class="wrap"><a href="#today">Today</a><a href="#how">How to</a><a href="#table">Table</a><a href="#cheap">Cheap wins</a><a href="#demo">Your demo</a><a href="#marked">Marked</a><a href="#next">After today</a></div></nav>
+<main class="wrap">
+
+<section class="card" id="today"><h2><span class="n">1</span>Today in one minute</h2>
+<ul><li>AFL-3 demo day. 35% of your grade, the largest single assessment.</li><li>Optimization is a number, not a feeling: your game got faster in milliseconds, and you know which change did it.</li><li>25 minutes of how to do it and what I will open, then a 40-minute optimization clinic, then four demos of 15 minutes each.</li><li>Everyone else watches with a job: write down one thing you would steal and one question.</li></ul></section>
+
+<section class="card" id="how"><h2><span class="n">2</span>How to optimize your own game</h2>
+<ol><li><b>Pick the worst moment.</b> The scene or situation where your game is slowest. If you cannot find one, add more of whatever you spawn most.</li><li><b>Record the before.</b> Run a preview with the debugger open and write the frame time in milliseconds, not FPS. 16.6 ms is 60 fps.</li><li><b>Find the biggest cost.</b> The profiler shows time per event group, so start at the top. Do not guess.</li><li><b>Change one thing, then measure.</b> Write the new number. Two changes at once and you cannot say which one worked.</li><li><b>Repeat until you have three changes,</b> each with its own before and after. A change that did nothing still gets a line.</li><li><b>Write the table</b> in docs/optimization.md.</li></ol><p class="how">Not sure where the time goes? Count your objects first. Many games are slow because of how many things exist, not because of what any one does. I have not memorised the profiler&#x27;s exact button names, so Kenan will point at it once in class. Want to practise first? The <a href="/w12/W12-Slow-Scene.zip" download>Week 12 slow scene</a> is still there.</p></section>
+
+<section class="card" id="table"><h2><span class="n">3</span>What goes in docs/optimization.md</h2>
+<p class="how">One row per change, and a number in every cell. The example is from the AFL-3 brief. It is not from any team&#x27;s game, so do not copy the numbers.</p><div class="tw"><table><tr><th>Change</th><th>Before</th><th>After</th><th>Gain</th><th>Why it helped</th></tr><tr><td>Reuse bullets instead of create and delete</td><td>31 ms</td><td>22 ms</td><td>9 ms</td><td>No spawning spike every shot</td></tr><tr><td>Stagger AI re-pathing</td><td>22 ms</td><td>15 ms</td><td>7 ms</td><td>Enemies stop recomputing on the same frame</td></tr><tr><td>Sleep off-screen enemies</td><td>15 ms</td><td>12 ms</td><td>3 ms</td><td>No logic for enemies nobody sees</td></tr><tr><td>Total</td><td>31 ms</td><td>12 ms</td><td>19 ms</td><td>Under 16.6 ms, so 60 fps</td></tr></table></div><h3>Template to copy</h3><div class="pw"><button class="cp" data-t="tpl" type="button">Copy</button><pre id="tpl"># Optimization
+
+Test scene: [where and how you measured, for example &quot;level 2, wave 5, 40 enemies&quot;]
+Machine: [your laptop]
+
+| Change | Before (ms) | After (ms) | Gain (ms) | Why it helped |
+|---|---|---|---|---|
+| [change 1] | | | | |
+| [change 2] | | | | |
+| [change 3] | | | | |
+| Total | | | | |</pre></div><h3>Prompt: write up my numbers</h3><div class="pw"><button class="cp" data-t="p1" type="button">Copy</button><pre id="p1">Here are my profiler measurements, before and after each change, in milliseconds per frame:
+[paste your table]
+Format them as a Markdown table for docs/optimization.md with the columns Change, Before, After, Gain. Add one sentence per change on why it helped. Do not invent any numbers. If a change showed no real gain, say so plainly.</pre></div></section>
+
+<section class="card" id="cheap"><h2><span class="n">4</span>Cheap wins, by game</h2>
+<div class="tw"><table><tr><th>Your game</th><th>Try first</th><th>Why</th></tr><tr><td>Platformer</td><td>Sleep enemies far off-screen, and delete what leaves the level</td><td>Logic for objects nobody sees is wasted</td></tr><tr><td>Tower defense</td><td>Reuse bullets, and check range before any expensive targeting</td><td>Spawning and testing every frame adds up</td></tr><tr><td>Plinko Dungeon</td><td>Reuse balls instead of creating them, and profile with fifty balls</td><td>The count of moving objects is likely the cost</td></tr><tr><td>Co-op horror (Roblox)</td><td>The same loop: measure, change one, measure</td><td>Roblox has its own profiling tools. I have not used them for this class, so check its documentation</td></tr></table></div><p class="how">These are starting guesses. Measure before you believe them: in the Week 12 scene the two obvious suspects did nothing.</p></section>
+
+<section class="card" id="demo"><h2><span class="n">5</span>Your demo: 15 minutes</h2>
+<div class="tw"><table><tr><th>Time</th><th>Segment</th></tr><tr><td>3 min</td><td>What changed since AFL-2</td></tr><tr><td>5 min</td><td>Live play</td></tr><tr><td>4 min</td><td>Code, and your optimization table</td></tr><tr><td>3 min</td><td>Questions, from the audience</td></tr></table></div><ul><li>Set up the situation deliberately: walk into range, start the wave, trigger the boss.</li><li>Put your before and after frame times on screen next to the game.</li><li>Show a failure you fixed.</li><li>A debug toggle that draws a cone, a path or a tower&#x27;s range is the most convincing thing you can show. Optional.</li></ul><h3>Bring all four</h3><ul><li>A build</li><li>The GDevelop project</li><li>Your profiler numbers</li><li>The docs/ folder</li></ul><p class="how">Missing one costs marks on something you already earned. AI-written code is listed in CREDITS.md, and I will pick a line and ask you what it does.</p></section>
+
+<section class="card" id="marked"><h2><span class="n">6</span>What is marked</h2>
+<div class="tw"><table><tr><th>Criterion</th><th>Weight</th><th>What an A looks like</th></tr><tr><td>Game script</td><td>60%</td><td>Plays start to finish and runs very well: 3 JavaScript code events in named groups, an authored extension, data in structure variables, a clean console</td></tr><tr><td>Optimization</td><td>40%</td><td>A before and after in milliseconds, 3 changes, each with its own number. &quot;We optimized&quot; scores nothing</td></tr></table></div><p class="how">Code quality is worth more than the rest. Whatever is not in the repo or on screen is not marked. AI and pathfinding are for your game if it needs them, and are not marked separately. Kenan checks structure, extensions, data, JavaScript, console errors and the git log across five weeks.</p></section>
+
+<section class="card" id="next"><h2><span class="n">7</span>After today</h2>
+<ul><li><b>Feature freeze starts now.</b> Polish, balance and bug fixes only. No new mechanics.</li><li>Week 14: playtest with real strangers, then balance. Recruit five playtesters from outside the class and message them today.</li><li>Week 15: export, publish to itch.io, write the documentation pack. Week 16: the ALP final showcase and post-mortem.</li><li>Fix what was surfaced today, or log it with a decision to ship as it is. Start docs/POSTMORTEM.md while you still remember.</li></ul></section>
+<p class="foot">Games Development, Odd Semester 2026/2027</p>
+</main>
+<script>
+document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){
+ var t=document.getElementById(b.dataset.t).textContent;
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)}).catch(function(){b.textContent='Select and copy'});
+})});
+</script>
+</body></html>
