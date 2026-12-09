@@ -1,6 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1775968006.02443 "/Users/kenanfirmansyah/Documents/My Profile/Portfolio-Websites/Kenan-Website/Assets/Singapore-CV/Kenan_Firmansyah_CV.tex" "Kenan_Firmansyah_CV.pdf" "Kenan_Firmansyah_CV" 1775968006.40011 0
-  "/Users/kenanfirmansyah/Documents/My Profile/Portfolio-Websites/Kenan-Website/Assets/Singapore-CV/Kenan_Firmansyah_CV.tex" 1775968005.85953 7360 6ae3903fcf444a745c24c971db576e83 ""
+["pdflatex"] 1794987979.01856 "Kenan_Firmansyah_CV.tex" "Kenan_Firmansyah_CV.pdf" "Kenan_Firmansyah_CV" 1794987979.34883 0
   "/Users/kenanfirmansyah/Library/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1772854809 5468506 dd8aa7e8c120d0e2cce4f74b033f5d4e ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1254269338 2375 baa924870cfb487815765f9094cf3728 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc" 1254269338 3031 6c4d3515bf7115d8518af1c9ab97ca44 ""
@@ -83,9 +82,9 @@
   "/usr/local/texlive/2025/texmf-dist/web2c/texmf.cnf" 1739380943 42148 61becc7c670cd061bb319c643c27fdd4 ""
   "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1766896208 3345746 20fa2ff72af90efa22695458279ba52f ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
-  "Kenan_Firmansyah_CV.aux" 1775968006.3648 162 87159b23cce7c2b923b11c85495bbd6d "pdflatex"
-  "Kenan_Firmansyah_CV.out" 1775968006.25183 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "Kenan_Firmansyah_CV.tex" 1775968005.85953 7360 6ae3903fcf444a745c24c971db576e83 ""
+  "Kenan_Firmansyah_CV.aux" 1794987979.31643 162 87159b23cce7c2b923b11c85495bbd6d "pdflatex"
+  "Kenan_Firmansyah_CV.out" 1794987979.20975 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "Kenan_Firmansyah_CV.tex" 1794987978.62155 7867 dda98cd13e48621551d814837e643846 ""
   (generated)
   "Kenan_Firmansyah_CV.aux"
   "Kenan_Firmansyah_CV.log"

@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1780803734.392 "resume-backend.tex" "resume-backend.pdf" "resume-backend" 1780803734.88405 0
+["pdflatex"] 1794987922.71786 "resume-backend.tex" "resume-backend.pdf" "resume-backend" 1794987923.23117 0
   "/Users/kenanfirmansyah/Library/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1772854809 5468506 dd8aa7e8c120d0e2cce4f74b033f5d4e ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/fontawesome5/fa5brands0.enc" 1622837620 2920 d63721872b8c77041b88e51b8f7c291d ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/fontawesome5/fa5free1.enc" 1622837620 3042 0e2b14b9be7d01075a4c4591d5d1781b ""
@@ -170,9 +170,9 @@
   "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1766896208 3345746 20fa2ff72af90efa22695458279ba52f ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
   "CV_ProfilePic.jpg" 1767676246.03837 45842 8b1bcb8a2d426b096d9381a42b790ba1 ""
-  "resume-backend.aux" 1780803734.82155 236 3979f91d988a43385903b3e6a06a5e44 "pdflatex"
-  "resume-backend.out" 1780803734.69642 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "resume-backend.tex" 1780803729.75518 8290 cb33dcf49e12d6e65211e6f7fa53f8fc ""
+  "resume-backend.aux" 1794987923.17328 236 3979f91d988a43385903b3e6a06a5e44 "pdflatex"
+  "resume-backend.out" 1794987923.04181 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "resume-backend.tex" 1794987920.16838 8427 d8aa1564c079e4b5e8af9473e2f62b87 ""
   (generated)
   "resume-backend.aux"
   "resume-backend.log"

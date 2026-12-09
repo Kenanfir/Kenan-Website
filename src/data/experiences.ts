@@ -26,6 +26,27 @@ export interface Experience {
 export const experiences: Experience[] = [
     // WORK
     {
+        slug: 'universitas-ciputra-lecturer',
+        title: 'Universitas Ciputra',
+        organization: 'Universitas Ciputra',
+        role: 'LECTURER (GAME DEVELOPMENT)',
+        description: 'Teaching game development as a lecturer at Universitas Ciputra.',
+        thumbnail: '',
+        duration: 'Sep 2026 - Present',
+        category: 'WORK',
+        year: '2026',
+        about: 'Lecturer at Universitas Ciputra, teaching game development. I design and deliver weekly sessions covering topics such as collision, audio and game feel, event-driven code, AI-assisted development, and game architecture with state machines, and I guide students through hands-on projects and demo days.',
+        info: {
+            role: 'Lecturer (Game Development)',
+            organization: 'Universitas Ciputra',
+            duration: 'Sep 2026 - Present',
+            type: 'Teaching',
+        },
+        sections: [
+            { heading: 'RESPONSIBILITIES', content: 'Teaching game development, preparing course material and weekly sessions, and mentoring student game projects.' },
+        ],
+    },
+    {
         slug: 'agate',
         title: 'Agate',
         organization: 'Agate',

@@ -103,6 +103,7 @@ export const projects: Project[] = [
     },
     {
         slug: 'agreely',
+        archived: true, // paused: hidden from the site until resumed
         title: 'Agreely',
         role: 'SOFTWARE HOUSE / APP DEV',
         description: 'A freelance platform app and software house helping to generate revenue and secure clients. (On-going)',

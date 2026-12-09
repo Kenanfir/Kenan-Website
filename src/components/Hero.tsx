@@ -17,8 +17,9 @@ export default function Hero() {
                     <span className={styles.highlight}>infrastructure side of games</span>: the systems,
                     multiplayer, and backend that keep them running. When a project needs it, I also step in as a
                     Game Designer to add that extra creative touch. I work mostly in Unreal Engine and Unity, and
-                    I&apos;ve been building games since late 2020. Most recently I was a Game Developer at{' '}
-                    <span className={styles.highlight}>Agate</span>, and I&apos;m an alum of the{' '}
+                    I&apos;ve been building games since late 2020. I&apos;m currently a{' '}
+                    <span className={styles.highlight}>Game Development Lecturer at Universitas Ciputra</span>,
+                    previously a Game Developer at Agate, and an alum of the{' '}
                     <span className={styles.highlight}>Apple Developer Academy</span>.
                 </p>
                 <p className={styles.bio}>
